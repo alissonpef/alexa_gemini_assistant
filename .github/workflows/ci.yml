@@ -22,7 +22,9 @@ jobs:
         run: uv python install 3.12
 
       - name: Install dependencies
-        run: uv pip install --system -r lambda/requirements.txt
+        run: |
+          uv venv --python 3.12
+          uv pip install -r lambda/requirements.txt
 
       - name: Run Ruff Lint Check
         run: uvx ruff check .
